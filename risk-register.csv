@@ -1,0 +1,6 @@
+id,scenario,asset,likelihood,impact,score,priority,treatment,owner,target
+R1,Phishing leads to account takeover,Staff email,4,5,20,High,Phishing-resistant MFA and staff training,IT lead,30 days
+R2,Lost laptop exposes local files,Customer information,3,4,12,High,Full-disk encryption and device management,IT lead,60 days
+R3,Backup cannot be restored,Order records,3,5,15,High,Offline backup and quarterly restore tests,Operations lead,30 days
+R4,Shared admin account masks actions,Administrative systems,3,4,12,High,Separate named accounts and review privileges,IT lead,60 days
+R5,Unpatched application outage,Online ordering,3,3,9,Medium,Asset inventory and scheduled patching,Service owner,90 days
