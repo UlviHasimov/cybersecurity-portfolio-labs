@@ -22,3 +22,13 @@ Open [dashboard.html](dashboard.html) in a browser after downloading the files. 
 ## Related work
 
 [SSH authentication triage lab](https://github.com/UlviHasimov/soc-investigation-lab) contains the separate log analysis exercise.
+
+## Password hygiene and breach lookup
+
+Run `python3 password_check.py` for local guidance or add `--check-breach` to opt in to a Have I Been Pwned lookup. Input is hidden and not saved. Only the first five SHA-1 hash characters are sent to the service, which still sees your IP and that prefix. SHA-1 is used for API compatibility, not password storage. No result or zero matches does not prove a password safe.
+
+## Authorized TCP port review
+
+Run `python3 port_review.py 127.0.0.1 --ports 22,80,443 --authorized` on systems you own or have explicit permission to assess. The tool checks up to 32 chosen TCP ports on one host. No connection may mean closed, filtered or unreachable; an open port alone does not establish a vulnerability.
+
+Run `python3 -m unittest -v` to test both tools; tests use synthetic breach responses and a local listener.
