@@ -1,6 +1,6 @@
 # Cybersecurity portfolio labs
 
-Three defensive learning exercises using fictional scenarios. This is practice work, not an actual incident, client engagement or employment experience.
+Defensive learning exercises using fictional scenarios. This is practice work, not an actual incident, client engagement or employment experience.
 
 ## Offline phishing URL triage
 
