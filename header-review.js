@@ -12,4 +12,5 @@ if(headers.has('x-frame-options') && !/^(deny|sameorigin)$/i.test(headers.get('x
 if(https)results.push({title:'Strict-Transport-Security',present:headers.has('strict-transport-security'),message:headers.has('strict-transport-security')?'Header is present; review max-age and deployment requirements.':'No HSTS header found on this HTTPS response. Review deployment requirements before enabling.'});
 if(https && headers.has('strict-transport-security')){const hsts=results.find(r=>r.title==='Strict-Transport-Security'); const value=headers.get('strict-transport-security'); const maxAge=/\bmax-age\s*=\s*(\d+)/i.exec(value); if(!maxAge) hsts.message='Header is present but a numeric max-age was not found; review its syntax.'; else if(Number(maxAge[1])===0) hsts.message='max-age is zero, which removes an existing HSTS policy; check whether this is intended.';}
 return {headers:headers.size,results,note:'Presence checks only: values, redirects, cookies and application context require further review. No finding proves a site secure or insecure.'}}
-return {analyze};});
+function makeReport(raw,https){const result=analyze(raw,https);return {generated_at:new Date().toISOString(),https_selected:!!https,header_count:result.headers,checks:result.results,limitations:result.note};}
+return {analyze,makeReport};});
