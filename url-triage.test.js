@@ -1,0 +1,7 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {inspect} = require('./url-triage');
+test('reveals actual destination and relevant signals',()=>{const r=inspect('http://trusted.example@192.0.2.1/login');assert.equal(r.host,'192.0.2.1');assert.equal(r.signals.length,3)});
+test('rejects invalid URLs and unsupported schemes',()=>{for(const s of ['hello','javascript:alert(1)','file:///tmp/x']) assert.equal(inspect(s).valid,false)});
+test('reports punycode and nondefault ports',()=>{const r=inspect('https://xn--e1afmkfd.example:8443/');assert.equal(r.valid,true);assert.equal(r.signals.length,2)});
+test('benign-looking URL has no safe verdict',()=>{const r=inspect('https://example.com/');assert.deepEqual(r.signals,[]);assert.equal(r.safe,undefined)});
