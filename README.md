@@ -36,3 +36,8 @@ The URL checks are heuristics, not proof of safety or maliciousness. The passwor
 ## Testing
 
 Python tests run locally with `python3 -m unittest -v` and automatically on GitHub through Actions. The tests use artificial breach responses and a local listener.
+
+
+## Link Lens — interactive URL triage
+
+[Try Link Lens](https://ulvihasimov.github.io/cybersecurity-portfolio-labs/url-triage.html) to inspect URL structure locally without opening a suspicious link. It highlights patterns for review, not a safety verdict. Run `node --test url-triage.test.js` to check its behavior.
