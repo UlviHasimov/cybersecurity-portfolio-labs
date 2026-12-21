@@ -19,7 +19,9 @@
     if (url.hostname.split('.').length >= 5) signals.push('The destination contains many hostname labels. Read the host carefully.');
     if (input.length > 120) signals.push('This is a long URL. Inspect the complete destination.');
     if (url.port) signals.push('A non-default port is present. Verify that it is expected.');
-    return {valid:true, host:url.hostname, protocol:url.protocol.slice(0,-1).toUpperCase(), port:url.port || 'default', signals};
+    const shorteners = new Set(['bit.ly','tinyurl.com','t.co','shorturl.at','is.gd']);
+    if (shorteners.has(url.hostname.toLowerCase())) signals.push('This is a known shortening service. The final destination is not inspected by this tool.');
+    return {valid:true, host:url.hostname, protocol:url.protocol.slice(0,-1).toUpperCase(), port:url.port || 'default', defangedHost:url.hostname.replace(/\./g, '[.]').replace(/:/g, '[:]'), signals};
   }
   return {inspect};
 });
