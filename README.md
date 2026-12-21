@@ -41,3 +41,8 @@ Python tests run locally with `python3 -m unittest -v` and automatically on GitH
 ## Link Lens — interactive URL triage
 
 [Try Link Lens](https://ulvihasimov.github.io/cybersecurity-portfolio-labs/url-triage.html) to inspect URL structure locally without opening a suspicious link. It highlights patterns for review, not a safety verdict. Run `node --test url-triage.test.js` to check its behavior.
+
+
+## Header Review Lab
+
+[Try Header Review](https://ulvihasimov.github.io/cybersecurity-portfolio-labs/header-review.html) to review pasted response headers offline. It checks for common header names without contacting a website. Results are educational presence checks, not a security verdict. Run `node --test header-review.test.js` for tests.
