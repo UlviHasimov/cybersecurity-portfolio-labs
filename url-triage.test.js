@@ -7,3 +7,5 @@ test('reports punycode and nondefault ports',()=>{const r=inspect('https://xn--e
 test('benign-looking URL has no safe verdict',()=>{const r=inspect('https://example.com/');assert.deepEqual(r.signals,[]);assert.equal(r.safe,undefined)});
 
 test('marks a known shortener and produces a defanged hostname',()=>{const r=inspect('https://bit.ly/example');assert.equal(r.defangedHost,'bit[.]ly');assert.ok(r.signals.some(x=>x.includes('shortening service')))});
+
+test('warns when a query may contain sensitive information',()=>{const r=inspect('https://example.com/?token=fictional');assert.ok(r.signals.some(x=>x.includes('sensitive information')));assert.ok(!JSON.stringify(r).includes('fictional'))});
